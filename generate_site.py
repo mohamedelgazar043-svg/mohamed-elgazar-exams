@@ -5,6 +5,14 @@ import html, os, re
 BASE = os.environ.get("BASE_URL", "https://mohamed-elgazar-exams.pages.dev")
 CANON_BASE = os.environ.get("CANON_BASE", BASE)
 OUT = os.environ.get("OUT_DIR", "/downloads/google-site-redesign")
+
+_ORDN = {'الأول':1,'الأولى':1,'الثاني':2,'الثانية':2,'الثالث':3,'الثالثة':3,'الرابع':4,'الرابعة':4,'الخامس':5,'الخامسة':5}
+def unit_rank(name):
+    m = re.match(r'(?:الفصل|الوحدة)\s+(\S+)', name.strip())
+    if m and m.group(1) in _ORDN:
+        return (0, _ORDN[m.group(1)])
+    return (1, 0)
+
 TEACHER = "مستر محمد الجزار"
 
 recs = [
@@ -110,6 +118,7 @@ recs = [
  {'eid':99,'grade':'تالتة إعدادي','unit':'الوحدة الرابعة','term':'الترم الأول','date':'3 ديسمبر 2026','typ':'إجابات','link':'https://t.me/mo7amed_elgazar/1245','name':'نموذج إجابة اختبار الوحدة الرابعة: تاريخ كوكب الأرض (مراجعة شاملة)، علوم تالتة إعدادي'},
  {'eid':100,'grade':'رابعة ابتدائي','unit':'الفصل الأول','term':'الترم الأول','date':'3 ديسمبر 2026','typ':'امتحان/تدريب','link':'https://t.me/mo7amed_elgazar/1246','name':'اختبار الفصل الأول: الطبيعة من حولنا، علوم رابعة ابتدائي'},
  {'eid':101,'grade':'رابعة ابتدائي','unit':'الفصل الأول','term':'الترم الأول','date':'3 ديسمبر 2026','typ':'إجابات','link':'https://t.me/mo7amed_elgazar/1247','name':'نموذج إجابة اختبار الفصل الأول: الطبيعة من حولنا، علوم رابعة ابتدائي'},
+ {'eid':102,'grade':'رابعة ابتدائي','unit':'الفصل الثالث','term':'الترم الأول','date':'4 ديسمبر 2026','typ':'مراجعة','link':'https://t.me/mo7amed_elgazar/1248','name':'ملخص الفصل الثالث: كيف تنمو النباتات؟، علوم رابعة ابتدائي'},
 ]
 
 def CNT(k):
@@ -446,6 +455,7 @@ for k, G in GRADES.items():
     units = []
     for r in gr:
         if r['unit'] not in units: units.append(r['unit'])
+    units.sort(key=unit_rank)
     body = ''.join(f'<h2 class="unit-h">{esc(u)}</h2><div class="cards">{"".join(ecard(r) for r in gr if r["unit"] == u)}</div>' for u in units)
     others = ''.join(f'<a class="fbpill" href="{BASE}/exams/{G2["slug"]}">{G2["short"]}</a>' for k2, G2 in GRADES.items() if k2 != k and any(r["grade"] == k2 for r in recs))
     g = head(G['meta'] + ' | مستر محمد الجزار', G['desc'], BASE + '/exams/' + G['slug'],
