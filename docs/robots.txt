@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mohamedelgazar043-svg.github.io/mohamed-elgazar-exams/sitemap.xml
