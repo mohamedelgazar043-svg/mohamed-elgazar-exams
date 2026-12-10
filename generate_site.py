@@ -176,6 +176,7 @@ recs = [
  {'eid':157,'grade':'أولى إعدادي','unit':'الوحدة الثانية','term':'الترم الأول','date':'9 ديسمبر 2026','typ':'امتحان/تدريب','link':'https://t.me/mo7amed_elgazar/1287','name':'اختبار الوحدة الثانية الدرس الأول: القوى الكهربية، علوم أولى إعدادي'},
  {'eid':158,'grade':'أولى إعدادي','unit':'الوحدة الثانية','term':'الترم الأول','date':'9 ديسمبر 2026','typ':'إجابات','link':'https://t.me/mo7amed_elgazar/1288','name':'إجابة نموذجية مقترحة لاختبار الوحدة الثانية الدرس الأول: القوى الكهربية، علوم أولى إعدادي'},
  {'eid':159,'grade':'تالتة إعدادي','unit':'الوحدة الأولى','term':'الترم الأول','date':'9 ديسمبر 2026','typ':'مراجعة','link':'https://t.me/mo7amed_elgazar/1284','name':'ملخص الدرس الثالث: التدخين ومخاطره، علوم تالتة إعدادي'},
+ {'eid':160,'grade':'تانية إعدادي','unit':'الوحدة الأولى','term':'الترم الأول','date':'10 ديسمبر 2026','typ':'مراجعة','link':'https://t.me/mo7amed_elgazar/1289','name':'ملخص الدرس الثاني: تغير حالات المادة، علوم تانية إعدادي'},
 ]
 
 def CNT(k):
@@ -636,7 +637,9 @@ nf = head('الصفحة غير موجودة | مستر محمد الجزار', '
 open(os.path.join(OUT, '404.html'), 'w').write(nf)
 
 urls = [(BASE + '/', LASTMOD), (BASE + '/exams/', LASTMOD)] + [(BASE + '/exams/' + G['slug'], max(iso(r['date']) for r in recs if r['grade'] == k)) for k, G in GRADES.items() if any(r['grade'] == k for r in recs)] + [(BASE + '/community', LASTMOD)] + [(BASE + f'/exams/e{r["eid"]}', iso(r['date'])) for r in recs]
-open(os.path.join(OUT, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'<url><loc>{u}</loc><lastmod>{m}</lastmod></url>' for u, m in urls) + '\n</urlset>\n')
+SMXML = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(f'<url><loc>{u}</loc><lastmod>{m}</lastmod></url>' for u, m in urls) + '\n</urlset>\n'
+open(os.path.join(OUT, 'sitemap.xml'), 'w').write(SMXML)
+open(os.path.join(OUT, 'sitemap-exams.xml'), 'w').write(SMXML)
 open(os.path.join(OUT, 'robots.txt'), 'w').write('User-agent: *\nAllow: /\nSitemap: ' + BASE + '/sitemap.xml\n')
 open(os.path.join(OUT, 'googlee0bf8f8fe2eace5f.html'), 'w').write('google-site-verification: googlee0bf8f8fe2eace5f.html')
 import shutil
