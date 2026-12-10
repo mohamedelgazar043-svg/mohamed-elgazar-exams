@@ -177,6 +177,8 @@ recs = [
  {'eid':158,'grade':'أولى إعدادي','unit':'الوحدة الثانية','term':'الترم الأول','date':'9 ديسمبر 2026','typ':'إجابات','link':'https://t.me/mo7amed_elgazar/1288','name':'إجابة نموذجية مقترحة لاختبار الوحدة الثانية الدرس الأول: القوى الكهربية، علوم أولى إعدادي'},
  {'eid':159,'grade':'تالتة إعدادي','unit':'الوحدة الأولى','term':'الترم الأول','date':'9 ديسمبر 2026','typ':'مراجعة','link':'https://t.me/mo7amed_elgazar/1284','name':'ملخص الدرس الثالث: التدخين ومخاطره، علوم تالتة إعدادي'},
  {'eid':160,'grade':'تانية إعدادي','unit':'الوحدة الأولى','term':'الترم الأول','date':'10 ديسمبر 2026','typ':'مراجعة','link':'https://t.me/mo7amed_elgazar/1289','name':'ملخص الدرس الثاني: تغير حالات المادة، علوم تانية إعدادي'},
+ {'eid':161,'grade':'تانية إعدادي','unit':'الوحدة الأولى','term':'الترم الأول','date':'10 ديسمبر 2026','typ':'امتحان/تدريب','link':'https://t.me/mo7amed_elgazar/1290','name':'اختبار الدرس الثاني: تغير حالات المادة، علوم تانية إعدادي'},
+ {'eid':162,'grade':'تانية إعدادي','unit':'الوحدة الأولى','term':'الترم الأول','date':'10 ديسمبر 2026','typ':'إجابات','link':'https://t.me/mo7amed_elgazar/1291','name':'إجابة نموذجية مقترحة لاختبار الدرس الثاني: تغير حالات المادة، علوم تانية إعدادي'},
 ]
 
 def CNT(k):
@@ -573,7 +575,7 @@ for r in recs:
 <div class="row"><span class="k">تاريخ النشر</span><span>{esc(r['date'])}</span></div>
 <div class="row"><span class="k">الإعداد والمصدر</span><span>إعداد: {TEACHER}</span></div>
 </div>
-<div style="text-align:center;margin-top:22px"><a class="btn btn-teal" style="background:#229ed9" href="{esc(r['link'])}" target="_blank" rel="noopener">فتح الملف على تليجرام</a></div>
+{('<div class="note" style="margin-top:18px">إجابة نموذجية مقترحة من إعداد ' + TEACHER + '، وليست إجابة رسمية من الوزارة.</div>') if r['typ']=='إجابات' else ''}<div style="text-align:center;margin-top:22px"><a class="btn btn-teal" style="background:#229ed9" href="{esc(r['link'])}" target="_blank" rel="noopener">فتح الملف على تليجرام</a></div>
 {relh}
 </div></section>
 """ + FOOT
